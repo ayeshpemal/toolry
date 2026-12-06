@@ -51,7 +51,7 @@ export function CaseConverterTool() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="space-y-2">
-          <div className="flex items-center justify-between">
+          <div className="flex min-h-8 items-center justify-between">
             <label className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Input
             </label>
@@ -75,7 +75,7 @@ export function CaseConverterTool() {
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between">
+          <div className="flex min-h-8 items-center justify-between">
             <label className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Converted Output
             </label>

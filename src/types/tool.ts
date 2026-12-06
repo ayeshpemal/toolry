@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
-export type ToolCategory = 'Text & Writing';
+export type ToolCategory = 'Text & Writing' | 'Developer & Data';
 
 export interface ToolDefinition {
   id: string;

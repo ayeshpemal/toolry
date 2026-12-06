@@ -14,6 +14,11 @@
 - **Case Converter**: Instant conversion across `UPPERCASE`, `lowercase`, `Title Case`, `Sentence case`, `camelCase`, `PascalCase`, `snake_case`, `kebab-case`, and `CONSTANT_CASE`.
 - **Text Diff Checker**: Line-by-line LCS diff viewer with added/removed line counts, swap inputs, and whitespace comparison toggle.
 - **Local Scratchpad**: Multi-note editor persisted in `localStorage` with `.txt` export.
+- **JSON Formatter & Converter**: Pretty-print, minify, validate syntax with line/column errors, and convert between JSON, YAML, and CSV.
+- **Encoder / Decoder & JWT**: Encode/decode Base64 (text & file), URLs, HTML entities, and inspect JWT headers/payloads locally.
+- **Regex Tester**: Live match highlighting, capture group breakdown, flag toggles, and common pattern presets.
+- **UUID & Hash Generator**: Batch UUID v4/v7 generation and SHA-1 / SHA-256 / SHA-512 hashing via the Web Crypto API.
+- **Timestamp & Cron Helper**: Unix epoch ↔ human-readable dates across timezones, plus a 5-field cron-to-English translator.
 - **Workspace Productivity**:
   - Quick tool switcher via `Ctrl+K` / `Cmd+K` Command Palette
   - Pin favorite tools to the sidebar

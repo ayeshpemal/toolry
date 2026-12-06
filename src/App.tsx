@@ -239,60 +239,62 @@ export function App() {
             </div>
           )}
 
-          <div>
-            <div
-              className={`mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 ${
-                sidebarCollapsed ? 'md:hidden' : ''
-              }`}
-            >
-              Text & Writing
+          {Array.from(new Set(TOOLS.map((t) => t.category))).map((category) => (
+            <div key={category}>
+              <div
+                className={`mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 ${
+                  sidebarCollapsed ? 'md:hidden' : ''
+                }`}
+              >
+                {category}
+              </div>
+              <nav className="space-y-1">
+                {TOOLS.filter((t) => t.category === category).map((tool) => {
+                  const Icon = tool.icon;
+                  const active = tool.id === activeTool.id;
+                  const pinned = pinnedIds.includes(tool.id);
+                  return (
+                    <div
+                      key={tool.id}
+                      className={`group flex items-center justify-between rounded-xl transition ${
+                        active
+                          ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-200'
+                          : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => selectTool(tool.id)}
+                        title={tool.name}
+                        className={`flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2 text-left text-xs font-medium ${
+                          sidebarCollapsed ? 'md:justify-center md:px-0' : ''
+                        }`}
+                      >
+                        <Icon className="h-4 w-4 shrink-0" />
+                        <span className={`truncate ${sidebarCollapsed ? 'md:hidden' : ''}`}>
+                          {tool.name}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => togglePin(tool.id)}
+                        title={pinned ? 'Unpin tool' : 'Pin tool'}
+                        className={`mr-1.5 rounded-md p-1 transition ${
+                          sidebarCollapsed ? 'md:hidden' : ''
+                        } ${
+                          pinned
+                            ? 'text-amber-500 dark:text-amber-400'
+                            : 'text-slate-400 opacity-0 group-hover:opacity-100 hover:text-slate-700 dark:text-slate-600 dark:hover:text-slate-300'
+                        }`}
+                      >
+                        <Star className={`h-3.5 w-3.5 ${pinned ? 'fill-amber-500 dark:fill-amber-400' : ''}`} />
+                      </button>
+                    </div>
+                  );
+                })}
+              </nav>
             </div>
-            <nav className="space-y-1">
-              {TOOLS.map((tool) => {
-                const Icon = tool.icon;
-                const active = tool.id === activeTool.id;
-                const pinned = pinnedIds.includes(tool.id);
-                return (
-                  <div
-                    key={tool.id}
-                    className={`group flex items-center justify-between rounded-xl transition ${
-                      active
-                        ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-200'
-                        : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => selectTool(tool.id)}
-                      title={tool.name}
-                      className={`flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2 text-left text-xs font-medium ${
-                        sidebarCollapsed ? 'md:justify-center md:px-0' : ''
-                      }`}
-                    >
-                      <Icon className="h-4 w-4 shrink-0" />
-                      <span className={`truncate ${sidebarCollapsed ? 'md:hidden' : ''}`}>
-                        {tool.name}
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => togglePin(tool.id)}
-                      title={pinned ? 'Unpin tool' : 'Pin tool'}
-                      className={`mr-1.5 rounded-md p-1 transition ${
-                        sidebarCollapsed ? 'md:hidden' : ''
-                      } ${
-                        pinned
-                          ? 'text-amber-500 dark:text-amber-400'
-                          : 'text-slate-400 opacity-0 group-hover:opacity-100 hover:text-slate-700 dark:text-slate-600 dark:hover:text-slate-300'
-                      }`}
-                    >
-                      <Star className={`h-3.5 w-3.5 ${pinned ? 'fill-amber-500 dark:fill-amber-400' : ''}`} />
-                    </button>
-                  </div>
-                );
-              })}
-            </nav>
-          </div>
+          ))}
         </div>
 
         {/* Theme Switcher */}
