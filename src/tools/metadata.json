@@ -1,0 +1,228 @@
+[
+  {
+    "id": "word-counter",
+    "name": "Word & Character Counter",
+    "description": "Count words, characters, sentences, paragraphs, and reading time.",
+    "category": "Text & Writing",
+    "keywords": ["word counter", "character counter", "reading time calculator", "sentence counter", "paragraph counter", "online word count"],
+    "seoTitle": "Word & Character Counter — Free Offline Tool | Toolry",
+    "seoDescription": "Count words, characters (with and without spaces), sentences, paragraphs, and estimated reading time instantly. 100% client-side with zero login.",
+    "features": [
+      "Real-time word, character, sentence, and paragraph counts",
+      "Character counts both with and without spaces",
+      "Estimated reading and speaking time calculations",
+      "Automatic local persistence in browser localStorage"
+    ],
+    "faqs": [
+      {
+        "question": "Is my text sent to a server when counting words?",
+        "answer": "No. Toolry runs 100% locally in your browser. Your text never leaves your device."
+      },
+      {
+        "question": "How is reading time calculated?",
+        "answer": "Reading time is estimated from the total word count using an average adult reading speed."
+      }
+    ]
+  },
+  {
+    "id": "case-converter",
+    "name": "Case Converter",
+    "description": "Transform text between UPPER, lower, Title, camelCase, snake_case, and more.",
+    "category": "Text & Writing",
+    "keywords": ["case converter", "camelCase", "snake_case", "kebab-case", "uppercase", "lowercase", "title case"],
+    "seoTitle": "Case Converter (UPPER, lower, camelCase, snake_case) | Toolry",
+    "seoDescription": "Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, and kebab-case locally in your browser.",
+    "features": [
+      "One-click conversion to UPPERCASE, lowercase, Title Case, and Sentence case",
+      "Developer-friendly camelCase, PascalCase, snake_case, and kebab-case",
+      "Instant copy to clipboard with zero server requests",
+      "Works offline with automatic localStorage saving"
+    ],
+    "faqs": [
+      {
+        "question": "Which programming naming conventions are supported?",
+        "answer": "You can convert text into camelCase, PascalCase, snake_case, and kebab-case in addition to standard prose cases."
+      },
+      {
+        "question": "Does Case Converter work offline?",
+        "answer": "Yes. All transformations run in pure JavaScript in your browser without network calls."
+      }
+    ]
+  },
+  {
+    "id": "diff-checker",
+    "name": "Text Diff Checker",
+    "description": "Compare two blocks of text line-by-line to spot additions and removals.",
+    "category": "Text & Writing",
+    "keywords": ["text diff checker", "compare text", "line diff", "code diff", "find differences", "online diff tool"],
+    "seoTitle": "Text Diff Checker — Compare Two Texts Line-by-Line | Toolry",
+    "seoDescription": "Compare two blocks of text or code line-by-line to highlight additions, removals, and unchanged lines. 100% private and client-side.",
+    "features": [
+      "Side-by-side or unified line-by-line comparison",
+      "Clear visual highlighting for added and removed lines",
+      "Ideal for comparing config files, prose drafts, and code snippets",
+      "100% private—sensitive text never leaves your browser"
+    ],
+    "faqs": [
+      {
+        "question": "Is it safe to compare confidential code or documents?",
+        "answer": "Yes. The diff runs completely inside your browser with zero backend APIs or logging."
+      },
+      {
+        "question": "Does it support large text blocks?",
+        "answer": "Yes, the line-by-line diff engine is designed for fast client-side comparison of text and code."
+      }
+    ]
+  },
+  {
+    "id": "scratchpad",
+    "name": "Local Scratchpad",
+    "description": "Multi-note scratchpad saved automatically in your browser localStorage.",
+    "category": "Text & Writing",
+    "keywords": ["local scratchpad", "browser notepad", "offline notes", "localStorage notes", "quick memo", "private notepad"],
+    "seoTitle": "Local Scratchpad — Private Offline Browser Notepad | Toolry",
+    "seoDescription": "Write and organize multiple quick notes in a fast, offline-capable scratchpad saved automatically in your browser's localStorage.",
+    "features": [
+      "Create and switch between multiple notes",
+      "Instant auto-save to browser localStorage",
+      "No account, cloud sync, or tracking required",
+      "Works offline anytime you reopen the browser"
+    ],
+    "faqs": [
+      {
+        "question": "Where are my scratchpad notes stored?",
+        "answer": "Your notes are stored strictly in your browser's localStorage on your own device."
+      },
+      {
+        "question": "Will I lose my notes if I refresh the page?",
+        "answer": "No. Notes are persisted automatically as you type, though clearing browser site data will remove them."
+      }
+    ]
+  },
+  {
+    "id": "json-formatter",
+    "name": "JSON Formatter & Converter",
+    "description": "Pretty-print, minify, validate JSON, and convert to/from YAML and CSV.",
+    "category": "Developer & Data",
+    "keywords": ["json formatter", "json validator", "json prettifier", "json to yaml", "json to csv", "minify json"],
+    "seoTitle": "JSON Formatter, Validator & YAML/CSV Converter | Toolry",
+    "seoDescription": "Pretty-print, minify, and validate JSON, or convert between JSON, YAML, and CSV locally in your browser with zero data upload.",
+    "features": [
+      "Format and pretty-print JSON with clear syntax validation",
+      "Minify JSON for compact payloads",
+      "Convert seamlessly between JSON, YAML, and CSV",
+      "100% client-side—safe for API keys and production payloads"
+    ],
+    "faqs": [
+      {
+        "question": "Can I convert JSON to YAML or CSV here?",
+        "answer": "Yes. You can validate and format JSON as well as convert to and from YAML and CSV formats."
+      },
+      {
+        "question": "Are my JSON payloads uploaded anywhere?",
+        "answer": "No. Parsing, formatting, and conversions happen entirely in your browser."
+      }
+    ]
+  },
+  {
+    "id": "encoder-decoder",
+    "name": "Encoder / Decoder & JWT",
+    "description": "Encode/decode Base64 (text & file), URLs, HTML entities, and inspect JWTs.",
+    "category": "Developer & Data",
+    "keywords": ["base64 encoder", "base64 decoder", "url encode", "html entities", "jwt decoder", "jwt inspector"],
+    "seoTitle": "Base64, URL, HTML Entity Encoder/Decoder & JWT Inspector | Toolry",
+    "seoDescription": "Encode and decode Base64 text or files, URL strings, and HTML entities, or inspect JWT headers and payloads 100% client-side.",
+    "features": [
+      "Base64 encode and decode for both text and binary files",
+      "URL percent-encoding and decoding",
+      "HTML entity encoding and decoding",
+      "Local JWT (JSON Web Token) header and payload inspection"
+    ],
+    "faqs": [
+      {
+        "question": "Is it safe to paste a JWT into this inspector?",
+        "answer": "Yes. JWT decoding happens locally in your browser without sending tokens over the network."
+      },
+      {
+        "question": "Can I encode files to Base64?",
+        "answer": "Yes, the Base64 tab supports both plain text and local file encoding."
+      }
+    ]
+  },
+  {
+    "id": "regex-tester",
+    "name": "Regex Tester",
+    "description": "Test regular expressions with live match highlights, capture groups, and presets.",
+    "category": "Developer & Data",
+    "keywords": ["regex tester", "regular expression tester", "regex debugger", "capture groups", "regex presets", "javascript regex"],
+    "seoTitle": "Regex Tester — Live Match Highlights & Capture Groups | Toolry",
+    "seoDescription": "Test and debug JavaScript regular expressions with real-time match highlighting, capture group inspection, flags, and common presets.",
+    "features": [
+      "Live match highlighting as you type your pattern",
+      "Detailed breakdown of numbered and named capture groups",
+      "Toggle regex flags (g, i, m, s, u) with instant feedback",
+      "Built-in presets for emails, URLs, dates, and IPs"
+    ],
+    "faqs": [
+      {
+        "question": "Which regex flavor does this tester use?",
+        "answer": "It uses your browser's native JavaScript RegExp engine, so behavior matches modern JS/TS runtimes."
+      },
+      {
+        "question": "Can I inspect capture groups?",
+        "answer": "Yes, each match lists its full match and any captured subgroups."
+      }
+    ]
+  },
+  {
+    "id": "uuid-hash",
+    "name": "UUID & Hash Generator",
+    "description": "Generate UUID v4/v7 and compute SHA-1, SHA-256, and SHA-512 hashes locally.",
+    "category": "Developer & Data",
+    "keywords": ["uuid generator", "uuid v4", "uuid v7", "sha256 generator", "sha512 hash", "sha1 hash"],
+    "seoTitle": "UUID v4/v7 & SHA-1/SHA-256/SHA-512 Hash Generator | Toolry",
+    "seoDescription": "Generate cryptographically random UUID v4 and time-ordered UUID v7, and compute SHA-1, SHA-256, and SHA-512 hashes locally using Web Crypto.",
+    "features": [
+      "Bulk generate UUID v4 (random) and UUID v7 (time-ordered)",
+      "Compute SHA-1, SHA-256, and SHA-512 hashes locally",
+      "Powered by the browser's built-in Web Crypto API",
+      "One-click copy for generated IDs and digests"
+    ],
+    "faqs": [
+      {
+        "question": "What is the difference between UUID v4 and UUID v7?",
+        "answer": "UUID v4 is purely random, while UUID v7 embeds a Unix timestamp prefix so IDs sort chronologically."
+      },
+      {
+        "question": "How are hashes computed?",
+        "answer": "All hashes are computed locally using window.crypto.subtle (Web Crypto API) with zero server calls."
+      }
+    ]
+  },
+  {
+    "id": "timestamp-cron",
+    "name": "Timestamp & Cron Helper",
+    "description": "Convert Unix timestamps across timezones and translate cron expressions to English.",
+    "category": "Developer & Data",
+    "keywords": ["unix timestamp converter", "epoch converter", "cron expression parser", "cron to english", "timezone converter"],
+    "seoTitle": "Unix Timestamp Converter & Cron Expression Helper | Toolry",
+    "seoDescription": "Convert Unix epoch timestamps (seconds or milliseconds) across timezones and translate cron expressions into plain English locally.",
+    "features": [
+      "Convert Unix timestamps in seconds or milliseconds to human-readable dates",
+      "Compare formatted dates across UTC and local/custom timezones",
+      "Translate 5-field cron expressions into plain English",
+      "Preview upcoming scheduled cron run times"
+    ],
+    "faqs": [
+      {
+        "question": "Does it support both seconds and milliseconds timestamps?",
+        "answer": "Yes. You can convert both 10-digit (seconds) and 13-digit (milliseconds) Unix timestamps."
+      },
+      {
+        "question": "What cron format is supported?",
+        "answer": "Standard 5-field cron expressions (minute, hour, day of month, month, day of week)."
+      }
+    ]
+  }
+]
+

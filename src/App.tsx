@@ -10,12 +10,20 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { CommandPalette } from './components/CommandPalette';
 import { ToolryLogo } from './components/ToolryLogo';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useTheme } from './hooks/useTheme';
-import { TOOLS } from './tools/registry';
+import { useToolSeo } from './hooks/useToolSeo';
+import { getToolPath, TOOLS } from './tools/registry';
+
+function getToolIdFromPath(pathname: string): string | null {
+  const match = pathname.replace(/\/+$/, '').match(/^\/tools\/([^/]+)$/);
+  if (!match) return null;
+  const matchedTool = TOOLS.find((t) => t.id === match[1]);
+  return matchedTool ? matchedTool.id : null;
+}
 
 export function App() {
   const [activeToolId, setActiveToolId] = useLocalStorage<string>(
@@ -30,13 +38,27 @@ export function App() {
     'localtools:sidebar-collapsed',
     false,
   );
+  const [routeToolId, setRouteToolId] = useState<string | null>(() =>
+    getToolIdFromPath(window.location.pathname),
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   const { themeMode, cycleTheme } = useTheme();
 
-  const activeTool = TOOLS.find((t) => t.id === activeToolId) ?? TOOLS[0];
+  const resolvedToolId = routeToolId ?? activeToolId;
+  const activeTool = TOOLS.find((t) => t.id === resolvedToolId) ?? TOOLS[0];
   const ActiveComponent = activeTool.component;
+
+  useToolSeo(activeTool, routeToolId !== null);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setRouteToolId(getToolIdFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -51,7 +73,20 @@ export function App() {
 
   const selectTool = (id: string) => {
     setActiveToolId(id);
+    setRouteToolId(id);
     setMobileMenuOpen(false);
+    const nextPath = getToolPath(id);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+  };
+
+  const handleToolLinkClick = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    selectTool(id);
   };
 
   const togglePin = (id: string) => {
@@ -128,21 +163,30 @@ export function App() {
             sidebarCollapsed ? 'md:justify-center' : 'justify-between'
           } px-1 py-1`}
         >
-          <div
+          <a
+            href="/"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              setRouteToolId(null);
+              if (window.location.pathname !== '/') {
+                window.history.pushState({}, '', '/');
+              }
+            }}
             className={`flex items-center gap-2.5 ${
               sidebarCollapsed ? 'md:hidden' : ''
             }`}
           >
             <ToolryLogo className="h-9 w-9 shrink-0" />
             <div>
-              <h1 className="text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              <div className="text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100">
                 Toolry
-              </h1>
+              </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Offline-first utilities
               </p>
             </div>
-          </div>
+          </a>
 
           {/* Desktop collapse toggle */}
           <button
@@ -215,10 +259,10 @@ export function App() {
                   const Icon = tool.icon;
                   const active = tool.id === activeTool.id;
                   return (
-                    <button
+                    <a
                       key={tool.id}
-                      type="button"
-                      onClick={() => selectTool(tool.id)}
+                      href={getToolPath(tool.id)}
+                      onClick={(e) => handleToolLinkClick(e, tool.id)}
                       title={tool.name}
                       className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium transition ${
                         sidebarCollapsed ? 'md:justify-center md:px-0' : ''
@@ -232,7 +276,7 @@ export function App() {
                       <span className={`truncate ${sidebarCollapsed ? 'md:hidden' : ''}`}>
                         {tool.name}
                       </span>
-                    </button>
+                    </a>
                   );
                 })}
               </div>
@@ -262,9 +306,9 @@ export function App() {
                           : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
                       }`}
                     >
-                      <button
-                        type="button"
-                        onClick={() => selectTool(tool.id)}
+                      <a
+                        href={getToolPath(tool.id)}
+                        onClick={(e) => handleToolLinkClick(e, tool.id)}
                         title={tool.name}
                         className={`flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2 text-left text-xs font-medium ${
                           sidebarCollapsed ? 'md:justify-center md:px-0' : ''
@@ -274,7 +318,7 @@ export function App() {
                         <span className={`truncate ${sidebarCollapsed ? 'md:hidden' : ''}`}>
                           {tool.name}
                         </span>
-                      </button>
+                      </a>
                       <button
                         type="button"
                         onClick={() => togglePin(tool.id)}
@@ -343,9 +387,9 @@ export function App() {
               <div className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
                 {activeTool.category}
               </div>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
                 {activeTool.name}
-              </h2>
+              </h1>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 {activeTool.description}
               </p>
@@ -353,6 +397,65 @@ export function App() {
           </header>
 
           <ActiveComponent />
+
+          <section
+            aria-label={`About ${activeTool.name}`}
+            className="mt-12 border-t border-slate-200 pt-8 dark:border-slate-800/80"
+          >
+            <div className="grid gap-8 lg:grid-cols-2">
+              <div>
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  Key Features
+                </h2>
+                <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  {activeTool.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  Frequently Asked Questions
+                </h2>
+                <dl className="mt-3 space-y-3 text-xs">
+                  {activeTool.faqs.map((faq) => (
+                    <div key={faq.question}>
+                      <dt className="font-medium text-slate-800 dark:text-slate-200">
+                        {faq.question}
+                      </dt>
+                      <dd className="mt-0.5 leading-relaxed text-slate-600 dark:text-slate-400">
+                        {faq.answer}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+
+            <div className="mt-8 border-t border-slate-200/70 pt-6 dark:border-slate-800/60">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                More {activeTool.category} Tools
+              </h2>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {TOOLS.filter((t) => t.category === activeTool.category && t.id !== activeTool.id).map(
+                  (related) => (
+                    <a
+                      key={related.id}
+                      href={getToolPath(related.id)}
+                      onClick={(e) => handleToolLinkClick(e, related.id)}
+                      className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-700 dark:hover:text-indigo-300"
+                    >
+                      {related.name}
+                    </a>
+                  ),
+                )}
+              </div>
+            </div>
+          </section>
         </div>
       </main>
 
