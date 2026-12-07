@@ -3,13 +3,25 @@ import type { LucideIcon } from 'lucide-react';
 
 export type ToolCategory = 'Text & Writing' | 'Developer & Data';
 
-export interface ToolDefinition {
+export interface ToolFaq {
+  question: string;
+  answer: string;
+}
+
+export interface ToolMetadata {
   id: string;
   name: string;
   description: string;
   category: ToolCategory;
-  icon: LucideIcon;
   keywords: string[];
+  seoTitle: string;
+  seoDescription: string;
+  features: string[];
+  faqs: ToolFaq[];
+}
+
+export interface ToolDefinition extends ToolMetadata {
+  icon: LucideIcon;
   component: ComponentType;
 }
 
