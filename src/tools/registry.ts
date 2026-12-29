@@ -6,7 +6,10 @@ import {
   Clock,
   FileDiff,
   FileText,
+  Image as ImageIcon,
   KeyRound,
+  Palette,
+  QrCode,
   Regex,
   StickyNote,
   type LucideIcon,
@@ -14,9 +17,12 @@ import {
 import type { ToolDefinition, ToolMetadata } from '../types/tool';
 import metadataList from './metadata.json';
 import { CaseConverterTool } from './CaseConverterTool';
+import { ColorPickerTool } from './ColorPickerTool';
 import { DiffCheckerTool } from './DiffCheckerTool';
 import { EncoderDecoderTool } from './EncoderDecoderTool';
+import { ImageCompressorTool } from './ImageCompressorTool';
 import { JsonFormatterTool } from './JsonFormatterTool';
+import { QrCodeTool } from './QrCodeTool';
 import { RegexTesterTool } from './RegexTesterTool';
 import { ScratchpadTool } from './ScratchpadTool';
 import { TimestampCronTool } from './TimestampCronTool';
@@ -33,6 +39,9 @@ const TOOL_BINDINGS: Record<string, { icon: LucideIcon; component: ComponentType
   'regex-tester': { icon: Regex, component: RegexTesterTool },
   'uuid-hash': { icon: KeyRound, component: UuidHashTool },
   'timestamp-cron': { icon: Clock, component: TimestampCronTool },
+  'image-compressor': { icon: ImageIcon, component: ImageCompressorTool },
+  'color-picker': { icon: Palette, component: ColorPickerTool },
+  'qr-generator': { icon: QrCode, component: QrCodeTool },
 };
 
 export const TOOLS: ToolDefinition[] = (metadataList as ToolMetadata[]).map((meta) => {
