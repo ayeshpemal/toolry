@@ -223,6 +223,156 @@
         "answer": "Standard 5-field cron expressions (minute, hour, day of month, month, day of week)."
       }
     ]
+  },
+  {
+    "id": "image-compressor",
+    "name": "Image Compressor & Resizer",
+    "description": "Resize, crop, compress, and convert images between PNG, JPG, and WebP locally.",
+    "category": "Image & Design",
+    "keywords": ["image compressor", "image resizer", "image cropper", "png to webp", "jpg to webp", "client-side image converter"],
+    "seoTitle": "Image Compressor, Resizer & WebP/PNG/JPG Converter | Toolry",
+    "seoDescription": "Compress, resize, crop, and convert images between PNG, JPEG, and WebP right in your browser using HTML5 Canvas. 100% private with zero uploads.",
+    "features": [
+      "Resize images with aspect-ratio lock and quick presets",
+      "Interactive crop presets (Free, 1:1, 16:9, 4:3, 9:16)",
+      "Convert between PNG, JPEG, and WebP with quality control",
+      "Live before/after file size savings and instant download"
+    ],
+    "faqs": [
+      {
+        "question": "Are my images uploaded to any server?",
+        "answer": "No. All resizing, cropping, and compression happen locally in your browser using HTML5 Canvas."
+      },
+      {
+        "question": "Which output formats are supported?",
+        "answer": "You can export images as WebP, JPEG, or PNG with adjustable quality for lossy formats."
+      }
+    ]
+  },
+  {
+    "id": "color-picker",
+    "name": "Color Picker & Palette",
+    "description": "Convert HEX, RGB, HSL, and OKLCH, check WCAG contrast, and build CSS gradients.",
+    "category": "Image & Design",
+    "keywords": ["color picker", "hex to oklch", "rgb to hsl", "wcag contrast checker", "palette generator", "css gradient builder"],
+    "seoTitle": "Color Picker, OKLCH Converter, Contrast Checker & Gradient Builder | Toolry",
+    "seoDescription": "Convert colors between HEX, RGB, HSL, and OKLCH, generate harmonious palettes, check WCAG AA/AAA contrast, and build CSS gradients locally.",
+    "features": [
+      "Instant HEX, RGB, HSL, and OKLCH color conversion",
+      "Generate complementary, analogous, triadic, and tint/shade palettes",
+      "WCAG 2.1 contrast ratio checker for AA and AAA compliance",
+      "Interactive CSS linear and radial gradient builder with one-click copy"
+    ],
+    "faqs": [
+      {
+        "question": "What is OKLCH?",
+        "answer": "OKLCH is a perceptually uniform CSS color space that makes adjusting lightness, chroma, and hue more predictable than HSL."
+      },
+      {
+        "question": "How is WCAG contrast calculated?",
+        "answer": "Contrast ratios are calculated using the official WCAG 2.1 relative luminance formula for AA (4.5:1) and AAA (7:1) thresholds."
+      }
+    ]
+  },
+  {
+    "id": "qr-generator",
+    "name": "QR Code Generator",
+    "description": "Generate QR codes for URLs, text, Wi-Fi, and vCards with PNG and SVG export.",
+    "category": "Image & Design",
+    "keywords": ["qr code generator", "wifi qr code", "vcard qr code", "svg qr code", "png qr code", "offline qr generator"],
+    "seoTitle": "QR Code Generator (URL, Wi-Fi, vCard) — PNG & SVG Export | Toolry",
+    "seoDescription": "Create crisp QR codes for URLs, plain text, Wi-Fi networks, and vCard contacts locally in your browser. Export as scalable SVG or high-res PNG.",
+    "features": [
+      "Supports URL/text, Wi-Fi network credentials, and vCard contacts",
+      "Customizable colors, size, quiet zone margin, and error correction (L/M/Q/H)",
+      "Export as crisp vector SVG or high-resolution PNG",
+      "100% client-side—Wi-Fi passwords and contact details never leave your device"
+    ],
+    "faqs": [
+      {
+        "question": "Is it safe to generate a QR code for my Wi-Fi password?",
+        "answer": "Yes. QR code matrices are generated entirely in your browser with zero network requests."
+      },
+      {
+        "question": "Should I export as SVG or PNG?",
+        "answer": "Use SVG for print and infinite scaling, or PNG for quick sharing, slides, and web embeds."
+      }
+    ]
+  },
+  {
+    "id": "unit-converter",
+    "name": "Unit & Base Converter",
+    "description": "Convert length, weight, temperature, data sizes, and binary/octal/decimal/hex numbers.",
+    "category": "Converters & Productivity",
+    "keywords": ["unit converter", "length converter", "weight converter", "temperature converter", "data size converter", "number base converter", "binary to hex"],
+    "seoTitle": "Unit & Number Base Converter (Length, Weight, Temp, Data, Binary/Hex) | Toolry",
+    "seoDescription": "Convert length, weight, temperature, digital storage sizes (KB/MB/GB/KiB/MiB), and number bases (binary, octal, decimal, hex) instantly in your browser.",
+    "features": [
+      "Convert length, weight, temperature, and digital storage units (SI & IEC)",
+      "Live all-at-once comparison grid for every unit in a category",
+      "Arbitrary-precision binary, octal, decimal, and hexadecimal converter",
+      "One-click copy and swap with 100% client-side calculation"
+    ],
+    "faqs": [
+      {
+        "question": "What is the difference between MB and MiB?",
+        "answer": "SI units like MB use powers of 1,000 (decimal), while IEC binary units like MiB use powers of 1,024 (binary)."
+      },
+      {
+        "question": "Does the number base converter handle large integers?",
+        "answer": "Yes. It uses JavaScript BigInt so you can convert large binary, octal, decimal, and hexadecimal values without precision loss."
+      }
+    ]
+  },
+  {
+    "id": "password-generator",
+    "name": "Password & Passphrase Generator",
+    "description": "Generate strong random passwords and diceware-style passphrases with entropy metrics.",
+    "category": "Converters & Productivity",
+    "keywords": ["password generator", "passphrase generator", "random password", "entropy calculator", "secure password", "crypto.getRandomValues"],
+    "seoTitle": "Secure Password & Passphrase Generator (Offline) | Toolry",
+    "seoDescription": "Generate cryptographically strong passwords and memorable passphrases locally using crypto.getRandomValues, complete with entropy and strength scoring.",
+    "features": [
+      "Configurable password length and character sets (upper, lower, digits, symbols)",
+      "Option to exclude ambiguous characters (0, O, 1, l, I)",
+      "Memorable passphrase mode with customizable word count and separator",
+      "Real-time entropy (bits) calculation using window.crypto.getRandomValues"
+    ],
+    "faqs": [
+      {
+        "question": "Are generated passwords sent over the network?",
+        "answer": "Never. Passwords and passphrases are generated locally with your browser's cryptographically secure window.crypto.getRandomValues API."
+      },
+      {
+        "question": "What is a good entropy score?",
+        "answer": "60+ bits is strong for most accounts, and 80+ bits is considered very strong for critical logins and master passwords."
+      }
+    ]
+  },
+  {
+    "id": "pomodoro-timer",
+    "name": "Pomodoro Timer & Stopwatch",
+    "description": "Customizable focus timer with browser notifications, stopwatch laps, and local history.",
+    "category": "Converters & Productivity",
+    "keywords": ["pomodoro timer", "focus timer", "online stopwatch", "lap timer", "productivity timer", "study timer"],
+    "seoTitle": "Pomodoro Timer & Stopwatch with Session History | Toolry",
+    "seoDescription": "Stay focused with a customizable Pomodoro timer, optional browser notifications, persistent local session history, and a precision stopwatch with laps.",
+    "features": [
+      "Customizable Focus, Short Break, and Long Break durations",
+      "Optional browser notifications and gentle Web Audio chime when intervals end",
+      "Local session history saved in browser localStorage",
+      "Precision stopwatch with start/pause, reset, and lap splits"
+    ],
+    "faqs": [
+      {
+        "question": "Where is my Pomodoro session history stored?",
+        "answer": "Session history is stored exclusively in your browser's localStorage on your device."
+      },
+      {
+        "question": "Do notifications require a server or account?",
+        "answer": "No. Notifications use the browser's built-in Notification API locally."
+      }
+    ]
   }
 ]
 

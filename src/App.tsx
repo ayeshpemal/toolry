@@ -1,4 +1,6 @@
 import {
+  ChevronDown,
+  ChevronUp,
   Lock,
   Menu,
   Monitor,
@@ -10,7 +12,7 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { CommandPalette } from './components/CommandPalette';
 import { ToolryLogo } from './components/ToolryLogo';
 import { useLocalStorage } from './hooks/useLocalStorage';
@@ -38,11 +40,38 @@ export function App() {
     'localtools:sidebar-collapsed',
     false,
   );
+  const [collapsedCategories, setCollapsedCategories] = useLocalStorage<string[]>(
+    'localtools:collapsed-categories',
+    [],
+  );
   const [routeToolId, setRouteToolId] = useState<string | null>(() =>
     getToolIdFromPath(window.location.pathname),
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const navScrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollUp, setCanScrollUp] = useState(false);
+  const [canScrollDown, setCanScrollDown] = useState(false);
+
+  const updateNavScrollHints = useCallback(() => {
+    const el = navScrollRef.current;
+    if (!el) return;
+    setCanScrollUp(el.scrollTop > 4);
+    setCanScrollDown(el.scrollTop + el.clientHeight < el.scrollHeight - 4);
+  }, []);
+
+  useEffect(() => {
+    const el = navScrollRef.current;
+    if (!el) return;
+    updateNavScrollHints();
+    const observer = new ResizeObserver(updateNavScrollHints);
+    observer.observe(el);
+    window.addEventListener('resize', updateNavScrollHints);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateNavScrollHints);
+    };
+  }, [collapsedCategories, pinnedIds, sidebarCollapsed, mobileMenuOpen, updateNavScrollHints]);
 
   const { themeMode, cycleTheme } = useTheme();
 
@@ -92,6 +121,12 @@ export function App() {
   const togglePin = (id: string) => {
     setPinnedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
+  const toggleCategory = (category: string) => {
+    setCollapsedCategories((prev) =>
+      prev.includes(category) ? prev.filter((c) => c !== category) : [...prev, category],
     );
   };
 
@@ -243,9 +278,27 @@ export function App() {
           </kbd>
         </button>
 
-        {/* Scrollable Navigation */}
-        <div className="mt-5 flex-1 space-y-6 overflow-y-auto">
-          {pinnedTools.length > 0 && (
+        {/* Clean Navigation with dynamic scroll fades & subtle directional cues */}
+        <div className="relative mt-5 flex min-h-0 flex-1 flex-col">
+          {canScrollUp && (
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-9 items-start justify-center bg-gradient-to-b from-white via-white/80 to-transparent dark:from-slate-900 dark:via-slate-900/80 md:from-slate-100 md:via-slate-100/80 dark:md:from-slate-900/95">
+              <button
+                type="button"
+                onClick={() => navScrollRef.current?.scrollBy({ top: -160, behavior: 'smooth' })}
+                aria-label="Scroll navigation up"
+                className="pointer-events-auto mt-0.5 rounded-full border border-slate-200/80 bg-white/90 p-0.5 text-slate-500 shadow-sm transition hover:text-slate-900 dark:border-slate-700/80 dark:bg-slate-800/90 dark:text-slate-400 dark:hover:text-slate-100"
+              >
+                <ChevronUp className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
+
+          <div
+            ref={navScrollRef}
+            onScroll={updateNavScrollHints}
+            className="nav-scroll flex-1 space-y-5 overflow-y-auto pr-0.5"
+          >
+            {pinnedTools.length > 0 && (
             <div>
               <div
                 className={`mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 ${
@@ -283,62 +336,90 @@ export function App() {
             </div>
           )}
 
-          {Array.from(new Set(TOOLS.map((t) => t.category))).map((category) => (
-            <div key={category}>
-              <div
-                className={`mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 ${
-                  sidebarCollapsed ? 'md:hidden' : ''
-                }`}
-              >
-                {category}
+          {Array.from(new Set(TOOLS.map((t) => t.category))).map((category) => {
+            const categoryTools = TOOLS.filter((t) => t.category === category);
+            const isCollapsed = collapsedCategories.includes(category);
+            return (
+              <div key={category}>
+                <button
+                  type="button"
+                  onClick={() => toggleCategory(category)}
+                  aria-expanded={!isCollapsed}
+                  className={`mb-1.5 flex w-full items-center justify-between rounded-lg px-2 py-1 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-400 transition hover:bg-slate-200/60 hover:text-slate-600 dark:text-slate-500 dark:hover:bg-slate-800/60 dark:hover:text-slate-300 ${
+                    sidebarCollapsed ? 'md:hidden' : ''
+                  }`}
+                >
+                  <span>{category}</span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
+                      isCollapsed ? '-rotate-90' : ''
+                    }`}
+                  />
+                </button>
+                {(!isCollapsed || sidebarCollapsed) && (
+                  <nav className="space-y-1">
+                    {categoryTools.map((tool) => {
+                      const Icon = tool.icon;
+                      const active = tool.id === activeTool.id;
+                      const pinned = pinnedIds.includes(tool.id);
+                      return (
+                        <div
+                          key={tool.id}
+                          className={`group flex items-center justify-between rounded-xl transition ${
+                            active
+                              ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-200'
+                              : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
+                          }`}
+                        >
+                          <a
+                            href={getToolPath(tool.id)}
+                            onClick={(e) => handleToolLinkClick(e, tool.id)}
+                            title={tool.name}
+                            className={`flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2 text-left text-xs font-medium ${
+                              sidebarCollapsed ? 'md:justify-center md:px-0' : ''
+                            }`}
+                          >
+                            <Icon className="h-4 w-4 shrink-0" />
+                            <span className={`truncate ${sidebarCollapsed ? 'md:hidden' : ''}`}>
+                              {tool.name}
+                            </span>
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => togglePin(tool.id)}
+                            title={pinned ? 'Unpin tool' : 'Pin tool'}
+                            className={`mr-1.5 rounded-md p-1 transition ${
+                              sidebarCollapsed ? 'md:hidden' : ''
+                            } ${
+                              pinned
+                                ? 'text-amber-500 dark:text-amber-400'
+                                : 'text-slate-400 opacity-0 group-hover:opacity-100 hover:text-slate-700 dark:text-slate-600 dark:hover:text-slate-300'
+                            }`}
+                          >
+                            <Star className={`h-3.5 w-3.5 ${pinned ? 'fill-amber-500 dark:fill-amber-400' : ''}`} />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </nav>
+                )}
               </div>
-              <nav className="space-y-1">
-                {TOOLS.filter((t) => t.category === category).map((tool) => {
-                  const Icon = tool.icon;
-                  const active = tool.id === activeTool.id;
-                  const pinned = pinnedIds.includes(tool.id);
-                  return (
-                    <div
-                      key={tool.id}
-                      className={`group flex items-center justify-between rounded-xl transition ${
-                        active
-                          ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-200'
-                          : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
-                      }`}
-                    >
-                      <a
-                        href={getToolPath(tool.id)}
-                        onClick={(e) => handleToolLinkClick(e, tool.id)}
-                        title={tool.name}
-                        className={`flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2 text-left text-xs font-medium ${
-                          sidebarCollapsed ? 'md:justify-center md:px-0' : ''
-                        }`}
-                      >
-                        <Icon className="h-4 w-4 shrink-0" />
-                        <span className={`truncate ${sidebarCollapsed ? 'md:hidden' : ''}`}>
-                          {tool.name}
-                        </span>
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => togglePin(tool.id)}
-                        title={pinned ? 'Unpin tool' : 'Pin tool'}
-                        className={`mr-1.5 rounded-md p-1 transition ${
-                          sidebarCollapsed ? 'md:hidden' : ''
-                        } ${
-                          pinned
-                            ? 'text-amber-500 dark:text-amber-400'
-                            : 'text-slate-400 opacity-0 group-hover:opacity-100 hover:text-slate-700 dark:text-slate-600 dark:hover:text-slate-300'
-                        }`}
-                      >
-                        <Star className={`h-3.5 w-3.5 ${pinned ? 'fill-amber-500 dark:fill-amber-400' : ''}`} />
-                      </button>
-                    </div>
-                  );
-                })}
-              </nav>
+            );
+          })}
+          </div>
+
+          {canScrollDown && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-9 items-end justify-center bg-gradient-to-t from-white via-white/80 to-transparent dark:from-slate-900 dark:via-slate-900/80 md:from-slate-100 md:via-slate-100/80 dark:md:from-slate-900/95">
+              <button
+                type="button"
+                onClick={() => navScrollRef.current?.scrollBy({ top: 160, behavior: 'smooth' })}
+                aria-label="Scroll navigation down"
+                className="pointer-events-auto mb-0.5 rounded-full border border-slate-200/80 bg-white/90 p-0.5 text-slate-500 shadow-sm transition hover:text-slate-900 dark:border-slate-700/80 dark:bg-slate-800/90 dark:text-slate-400 dark:hover:text-slate-100"
+              >
+                <ChevronDown className="h-3.5 w-3.5" />
+              </button>
             </div>
-          ))}
+          )}
         </div>
 
         {/* Theme Switcher */}

@@ -1,7 +1,11 @@
 import type { ComponentType } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
-export type ToolCategory = 'Text & Writing' | 'Developer & Data';
+export type ToolCategory =
+  | 'Text & Writing'
+  | 'Developer & Data'
+  | 'Image & Design'
+  | 'Converters & Productivity';
 
 export interface ToolFaq {
   question: string;
